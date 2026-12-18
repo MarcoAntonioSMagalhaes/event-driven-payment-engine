@@ -11,5 +11,7 @@ import lombok.Setter;
 public class PaymentRequestDTO {
     private String description;
     private BigDecimal amount;
+    private String paymentMethod;
     private String idempotencyKey = UUID.randomUUID().toString();
+    private String accountId;
 }

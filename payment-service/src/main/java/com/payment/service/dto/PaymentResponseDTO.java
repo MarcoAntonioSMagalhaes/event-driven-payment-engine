@@ -6,11 +6,13 @@ import java.util.UUID;
 import com.payment.service.commons.PaymentStatus;
 import com.payment.service.model.Payment;
 
+import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.Setter;
 
 @Getter
 @Setter
+@AllArgsConstructor
 public class PaymentResponseDTO {
     private UUID id;
     private String description;
@@ -18,6 +20,7 @@ public class PaymentResponseDTO {
     private BigDecimal tax;
     private BigDecimal totalAmount;
     private String idempotencyKey;
+    private String paymentMethod;
     private PaymentStatus status;
 
     public PaymentResponseDTO(Payment payment) {
@@ -27,6 +30,7 @@ public class PaymentResponseDTO {
         this.tax = payment.getTax();
         this.totalAmount = payment.getTotalAmount();
         this.idempotencyKey = payment.getIdempotencyKey();
+        this.paymentMethod = payment.getPaymentMethod();
         this.status = payment.getStatus();
     }
 }

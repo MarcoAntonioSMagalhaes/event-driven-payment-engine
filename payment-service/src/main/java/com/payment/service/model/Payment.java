@@ -27,12 +27,14 @@ public class Payment {
     private BigDecimal amount;
     private BigDecimal tax;
     private BigDecimal totalAmount;
+    private String paymentMethod;
     private String idempotencyKey;
     private PaymentStatus status;
 
     public Payment(PaymentRequestDTO paymentDTO) {
         this.id = UUID.randomUUID();
         this.description = paymentDTO.getDescription();
+        this.paymentMethod = paymentDTO.getPaymentMethod();
         this.amount = paymentDTO.getAmount();
         this.idempotencyKey = paymentDTO.getIdempotencyKey();
         this.status = PaymentStatus.PENDING;
